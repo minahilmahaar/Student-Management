@@ -47,7 +47,12 @@
           </td>
 
           <td>
-            <input [(ngModel)]="s.course" placeholder="Course" />
+           <input
+  [(ngModel)]="s.course"
+  [readonly]="selectedCourse !== 'All'"
+  placeholder="Course"
+/>
+
           </td>
 
           <td>
@@ -76,7 +81,7 @@
               <button
                 class="icon-btn add"
                 *ngIf="!isEditing(s)"
-                (click)="addNewRow(students.indexOf(s))"
+               (click)="addNewRow(students.indexOf(s))"
                 title="Add Row"
               >+</button>
 

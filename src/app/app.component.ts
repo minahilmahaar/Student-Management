@@ -63,27 +63,34 @@ totalStudents = new Promise((resolve, rejection) => {
     return this.editingId === s.id || this.newRowId === s.id;
   }
 
-  addNewRow(index: number) {
-    const newStudent: Student = {
-      id: this.generateId(),
-      name: '',
-      gender: 'Male',
-      dob: '',
-      timeZoneLabel: '',
-  //course: '',
- course: this.selectedCourse && this.selectedCourse !== 'All' ? this.selectedCourse : '',
-      marks: 0,
-      totalMarks: 100,
-      fees: 0
-    };
+ addNewRow(s: Student) {
 
-    this.students.splice(index + 1, 0, newStudent);
-    this.newRowId = newStudent.id; 
-    this.students.push(newStudent);
-     if (this.selectedCourse && this.selectedCourse !== 'All') {
-    this.students[index + 1].course = this.selectedCourse;
-  }
-  }
+  const newStudent: Student = {
+    id: this.generateId(),
+    name: '',
+    gender: 'Male',
+    dob: '',
+    timeZoneLabel: '',
+    course: this.selectedCourse !== 'All' ? this.selectedCourse : s.course,
+    marks: 0,
+    totalMarks: 100,
+    fees: 0
+  };
+
+  const index = this.students.findIndex(x => x.id === s.id);
+  this.students.splice(index + 1, 0, newStudent);
+
+  // 🚨 THIS LINE IS WHAT MAKES MBA UPDATE
+  this.students = [...this.students];
+
+  this.newRowId = newStudent.id;
+  this.editingId = newStudent.id;
+}
+
+
+
+
+
 
   saveNewRow(s: Student) {
     const index = this.students.findIndex(x => x.id === s.id);
@@ -118,12 +125,5 @@ totalStudents = new Promise((resolve, rejection) => {
       ? Math.max(...this.students.map(s => s.id)) + 1
       : 1;
   }
-}
-function resolve(resolve: (value: unknown) => void, reject: (reason?: any) => void): void {
-  throw new Error('Function not implemented.');
-}
-
-function rejection(resolve: (value: unknown) => void, reject: (reason?: any) => void): void {
-  throw new Error('Function not implemented.');
 }
 
