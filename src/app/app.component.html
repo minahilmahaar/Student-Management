@@ -1,0 +1,107 @@
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <h1>{{ title }}</h1>
+
+      <div class="select">
+        <select [(ngModel)]="selectedCourse">
+          <option *ngFor="let c of courses" [value]="c">{{ c }}</option>
+        </select>
+        <div class="small" style="margin-top:6px;">Filter by course</div>
+     
+      </div>
+    <div style="margin:8px 0px;">Total students:{{ totalStudents | async}}</div>
+    </div>
+    <hr />
+<table>
+      <thead>
+        <tr>
+
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          *ngFor="let s of students | courseFilter:selectedCourse"
+          [class.edit-row]="isEditing(s)"
+        >
+          <td>{{ s.id }}</td>
+
+          <td>
+            <input
+              [(ngModel)]="s.name"
+              placeholder="Enter Name"
+            />
+          </td>
+          <td>
+            <select [(ngModel)]="s.gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </td>
+
+          <td>
+            <input type="date" [(ngModel)]="s.dob" />
+            <div class="small">{{ s.timeZoneLabel }}</div>
+          </td>
+
+          <td>
+            <input [(ngModel)]="s.course" placeholder="Course" />
+          </td>
+
+          <td>
+            <input
+              type="number"
+              [(ngModel)]="s.marks"
+              min="0"
+              [max]="s.totalMarks"
+            />
+          </td>
+
+          <td>
+            {{ (s.marks / s.totalMarks) | percentFixed:2 }}
+          </td>
+
+          <td>
+            <input type="number" [(ngModel)]="s.fees" />
+            <div class="small">{{ s.fees | currency:'INR':'symbol':'1.0-0' }}</div>
+          </td>
+
+          <td>
+            <div class="actions">
+              <button class="icon-btn edit" (click)="onEdit(s)" title="Edit">✎</button>
+              <button class="icon-btn delete" (click)="onDelete(s)" title="Delete">🗑</button>
+
+              <button
+                class="icon-btn add"
+                *ngIf="!isEditing(s)"
+                (click)="addNewRow(students.indexOf(s))"
+                title="Add Row"
+              >+</button>
+
+              <button
+                class="icon-btn save" *ngIf="isEditing(s) && newRowId === s.id"
+                (click)="saveNewRow(s)" title="Save">💾</button>
+             <button
+                class="icon-btn cancel" *ngIf="isEditing(s) && newRowId === s.id"
+                (click)="cancelNewRow(s)" title="Cancel">✖</button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="(students | courseFilter:selectedCourse).length === 0">
+          <td colspan="9" class="small">
+            No students found for selected filter.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      All rights reserved by procademy. ©Copyright 2023.
+    </div>
+  </div>
+</div>
+
+
